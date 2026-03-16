@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Francisco Archery Shop | Est. 1980s</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a2f;
+            --primary-light: #2d5a4a;
+            --accent: #c9a227;
+            --accent-hover: #b8941f;
+            --bg-cream: #faf8f3;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --border: #e0ddd5;
+            --success: #2d5a4a;
+            --warning: #c9a227;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        nav a:hover {
+            opacity: 0.8;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(rgba(26, 58, 47, 0.85), rgba(26, 58, 47, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231a3a2f" width="1200" height="600"/><path fill="%232d5a4a" opacity="0.3" d="M0,300 Q300,200 600,300 T1200,300 L1200,600 L0,600 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(201, 162, 39, 0.2);
+            border: 1px solid var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* Live Status Bar */
+        .status-bar {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+        
+        .status-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        .status-dot.open {
+            background: var(--success);
+        }
+        
+        .status-dot.busy {
+            background: var(--warning);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+        
+        /* Booking Section */
+        .booking-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-bottom: 4rem;
+        }
+        
+        .booking-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-cream);
+        }
+        
+        .booking-tab {
+            flex: 1;
+            padding: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .booking-tab.active {
+            color: var(--primary);
+            background: white;
+        }
+        
+        .booking-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .booking-content {
+            padding: 2rem;
+        }
+        
+        .tab-panel {
+            display: none;
+        }
+        
+        .tab-panel.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Calendar */
+        .calendar-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .calendar {
+            background: var(--bg-cream);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            text-align: center;
+        }
+        
+        .calendar-day-header {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-light);
+            padding: 0.5rem;
+        }
+        
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            position: relative;
+        }
+        
+        .calendar-day:hover:not(.disabled) {
+            background: var(--primary-light);
+            color: white;
+        }
+        
+        .calendar-day.selected {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .calendar-day.disabled {
+            color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .calendar-day.has-slots::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        
+        /* Time Slots */
+        .time-slots {
+            background: var(--bg-cream);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        
+        .time-slot {
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        
+        .time-slot:hover:not(.booked) {
+            border-color: var(--primary);
+            background: rgba(26, 58, 47, 0.05);
+        }
+        
+        .time-slot.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .time-slot.booked {
+            background: #f0f0f0;
+            color: #999;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+        
+        .slot-availability {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            opacity: 0.8;
+        }
+        
+        /* Service Cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-cream);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .service-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-features li {
+            padding: 0.25rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        /* Info Section */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .info-card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 2rem auto 0;
+        }
+        
+        .contact-item {
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        
+        .contact-item:hover {
+            background: rgba(255,255,255,0.15);
+        }
+        
+        .contact-item a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .calendar-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .header-content {
+                padding: 0 1rem;
+            }
+        }
+        
+        /* Success Message */
+        .success-message {
+            background: var(--success);
+            color: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🏹</div>
+                <span>SF Archery</span>
+            </div>
+            <nav>
+                <a href="#book">Book Now</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a href="tel:4157512776" class="btn-primary">Call (415) 751-2776</a>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Live Status Bar -->
+    <div class="status-bar">
+        <div class="status-content">
+            <div class="status-item">
+                <span class="status-dot open"></span>
+                <strong>Open Today:</strong> 12:00 PM - 8:00 PM
+            </div>
+            <div class="status-item">
+                <span class="status-dot open"></span>
+                <strong>Next Available:</strong> Today at 2:00 PM
+            </div>
+            <div class="status-item">
+                <span class="status-dot busy"></span>
+                <strong>Weekend Slots:</strong> Limited availability - Book now
+            </div>
+            <div class="status-item">
+                📍 3795 Balboa St @ 39th Ave, San Francisco
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-badge">🏆 Serving San Francisco Archers for 40+ Years</div>
+        <h1>San Francisco Archery Shop</h1>
+        <p class="hero-subtitle">The Outer Richmond's hidden gem for bow rentals, lessons, and equipment. Steps from Golden Gate Park Archery Range.</p>
+        <div class="hero-cta">
+            <a href="#book" class="btn-primary btn-large">Book Online Now</a>
+            <a href="tel:4157512776" class="btn-outline">Call (415) 751-2776</a>
+        </div>
+    </section>
+    
+    <!-- Booking Section -->
+    <div class="container">
+        <h2 class="section-title" id="book">Book Your Session</h2>
+        
+        <div class="booking-section">
+            <div class="booking-tabs">
+                <button class="booking-tab active" onclick="switchTab('lessons')">📚 Lessons</button>
+                <button class="booking-tab" onclick="switchTab('rentals')">🏹 Equipment Rental</button>
+                <button class="booking-tab" onclick="switchTab('fitting')">🎯 Custom Fitting</button>
+            </div>
+            
+            <div class="booking-content">
+                <!-- Lessons Panel -->
+                <div id="lessons" class="tab-panel active">
+                    <div class="success-message" id="lesson-success">
+                        ✅ Booking request submitted! We'll text you within 30 minutes to confirm.
+                    </div>
+                    
+                    <div class="calendar-container">
+                        <div>
+                            <h3 style="margin-bottom: 1rem; color: var(--primary);">Select Date</h3>
+                            <div class="calendar">
+                                <div class="calendar-header">
+                                    <button onclick="changeMonth(-1)" style="background:none;border:none;cursor:pointer;font-size:1.2rem;">←</button>
+                                    <strong id="current-month">March 2026</strong>
+                                    <button onclick="changeMonth(1)" style="background:none;border:none;cursor:pointer;font-size:1.2rem;">→</button>
+                                </div>
+                                <div class="calendar-grid" id="calendar-grid">
+                                    <!-- Calendar generated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 style="margin-bottom: 1rem; color: var(--primary);">Available Times</h3>
+                            <div class="time-slots">
+                                <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.5rem;">
+                                    Selected: <strong id="selected-date">Today, March 16</strong>
+                                </div>
+                                <div class="slots-grid" id="slots-container">
+                                    <!-- Slots generated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border);">
+                        <h3 style="margin-bottom: 1rem; color: var(--primary);">Your Details</h3>
+                        <form id="booking-form" onsubmit="submitBooking(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>First Name *</label>
+                                    <input type="text" required placeholder="John">
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Name *</label>
+                                    <input type="text" required placeholder="Doe">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Phone (for SMS confirmation) *</label>
+                                    <input type="tel" required placeholder="(415) 555-0123">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" placeholder="john@example.com">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Lesson Type *</label>
+                                    <select required>
+                                        <option value="">Select...</option>
+                                        <option value="intro">Introduction to Archery (30 min) - $40</option>
+                                        <option value="private">Private Lesson (1 hour) - $75</option>
+                                        <option value="group">Group Lesson (2-4 people) - $50/person</option>
+                                        <option value="advanced">Advanced Technique (1 hour) - $85</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Experience Level</label>
+                                    <select>
+                                        <option>Complete Beginner</option>
+                                        <option>Some Experience</option>
+                                        <option>Intermediate</option>
+                                        <option>Advanced</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Special Requests / Notes</label>
+                                <textarea rows="3" placeholder="Any injuries, equipment needs, or questions..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary btn-large" style="width: 100%;">
+                                Confirm Booking Request
+                            </button>
+                            <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">
+                                You'll receive an SMS confirmation within 30 minutes. Pay at the shop.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Rentals Panel -->
+                <div id="rentals" class="tab-panel">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                        <div class="service-card" style="margin:0;">
+                            <div class="service-icon">🏹</div>
+                            <h3>Basic Rental Package</h3>
+                            <div class="service-price">$25/day</div>
+                            <ul class="service-features">
+                                <li>Recurve bow</li>
+                                <li>3 carbon arrows</li>
+                                <li>Arm guard & finger tab</li>
+                                <li>10-min safety briefing</li>
+                                <li>Use at Golden Gate Park range</li>
+                            </ul>
+                            <button class="btn-primary" style="width:100%;" onclick="selectService('basic')">Select Package</button>
+                        </div>
+                        
+                        <div class="service-card" style="margin:0;">
+                            <div class="service-icon">🎯</div>
+                            <h3>Premium Rental</h3>
+                            <div class="service-price">$45/day</div>
+                            <ul class="service-features">
+                                <li>High-end recurve bow</li>
+                                <li>6 carbon arrows</li>
+                                <li>Full protective gear</li>
+                                <li>30-min intro lesson</li>
+                                <li>Quiver included</li>
+                            </ul>
+                            <button class="btn-primary" style="width:100%;" onclick="selectService('premium')">Select Package</button>
+                        </div>
+                        
+                        <div class="service-card" style="margin:0;">
+                            <div class="service-icon">👨‍👩‍👧‍👦</div>
+                            <h3>Family Package</h3>
+                            <div class="service-price">$80/day</div>
+                            <ul class="service-features">
+                                <li>2 adult bows + 2 youth bows</li>
+                                <li>12 arrows total</li>
+                                <li>Gear for 4 people</li>
+                                <li>Group safety lesson</li>
+                                <li>Best value for families</li>
+                            </ul>
+                            <button class="btn-primary" style="width:100%;" onclick="selectService('family')">Select Package</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fitting Panel -->
+                <div id="fitting" class="tab-panel">
+                    <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🎯</div>
+                        <h3 style="font-family: 'Cinzel', serif; color: var(--primary); margin-bottom: 1rem;">Custom Bow Fitting</h3>
+                        <p style="margin-bottom: 2rem; color: var(--text-light);">
+                            Get fitted for your perfect bow. Our experts measure your draw length, 
+                            test draw weights, and ensure proper form. Essential before purchasing 
+                            your own equipment.
+                        </p>
+                        
+                        <div style="background: var(--bg-cream); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                            <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">$50</div>
+                            <div style="color: var(--text-light);">45-minute session</div>
+                            <div style="margin-top: 1rem; font-size: 0.9rem;">
+                                <strong>Includes:</strong> Draw length measurement, bow weight testing, 
+                                form assessment, equipment recommendations
+                            </div>
+                        </div>
+                        
+                        <button class="btn-primary btn-large" onclick="switchTab('lessons')">Book Fitting Session</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Services Grid -->
+        <h2 class="section-title" id="services">Our Services</h2>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎓</div>
+                <h3>Beginner Lessons</h3>
+                <div class="service-price">From $40</div>
+                <p style="color: var(--text-light); margin-bottom: 1rem;">Perfect for first-timers. Learn safety, form, and technique with patient instruction.</p>
+                <ul class="service-features">
+                    <li>Free with equipment rental</li>
+                    <li>One-on-one instruction</li>
+                    <li>All gear provided</li>
+                    <li>Golden Gate Park range access</li>
+                </ul>
+                <a href="#book" class="btn-primary" style="width: 100%; display: block; text-align: center;">Book Lesson</a>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🏹</div>
+                <h3>Equipment Sales</h3>
+                <div class="service-price">Custom Quotes</div>
+                <p style="color: var(--text-light); margin-bottom: 1rem;">Long bows, recurves, compounds, and accessories. Expert guidance included.</p>
+                <ul class="service-features">
+                    <li>Recurve & compound bows</li>
+                    <li>Custom arrows built on-site</li>
+                    <li>Protective gear</li>
+                    <li>Maintenance supplies</li>
+                </ul>
+                <a href="tel:4157512776" class="btn-outline" style="width: 100%; display: block; text-align: center; border-color: var(--primary); color: var(--primary);">Call for Inventory</a>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>Repairs & Tuning</h3>
+                <div class="service-price">From $25</div>
+                <p style="color: var(--text-light); margin-bottom: 1rem;">Bow maintenance, restringing, arrow repair, and performance tuning.</p>
+                <ul class="service-features">
+                    <li>Bow restringing</li>
+                    <li>Limb adjustments</li>
+                    <li>Arrow straightening</li>
+                    <li>Sight installation</li>
+                </ul>
+                <a href="tel:4157512776" class="btn-outline" style="width: 100%; display: block; text-align: center; border-color: var(--primary); color: var(--primary);">Call for Quote</a>
+            </div>
+        </div>
+        
+        <!-- Info Section -->
+        <h2 class="section-title" id="about">Visit Us</h2>
+        
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>📍 Location</h3>
+                <p><strong>3795 Balboa Street</strong><br>
+                (at 39th Avenue)<br>
+                San Francisco, CA 94121<br>
+                Outer Richmond District</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">
+                    2 blocks from Golden Gate Park Archery Range
+                </p>
+            </div>
+            
+            <div class="info-card">
+                <h3>🕐 Hours</h3>
+                <p><strong>Monday - Sunday</strong><br>
+                12:00 PM - 8:00 PM</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--accent);">
+                    ⚠️ Hours may vary - booking recommended
+                </p>
+            </div>
+            
+            <div class="info-card">
+                <h3>📞 Contact</h3>
+                <p><strong>Phone:</strong><br>
+                <a href="tel:4157512776" style="color: var(--primary); font-size: 1.1rem; font-weight: 600;">(415) 751-2776</a></p>
+                <p style="margin-top: 0.5rem;"><strong>Text:</strong> Same number for SMS</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">
+                    Walk-ins welcome, but reservations preferred
+                </p>
+            </div>
+            
+            <div class="info-card">
+                <h3>🎯 What to Know</h3>
+                <ul style="list-style: none; font-size: 0.95rem;">
+                    <li style="padding: 0.25rem 0;">✓ All skill levels welcome</li>
+                    <li style="padding: 0.25rem 0;">✓ Ages 8 and up</li>
+                    <li style="padding: 0.25rem 0;">✓ Cash & card accepted</li>
+                    <li style="padding: 0.25rem 0;">✓ Street parking available</li>
+                    <li style="padding: 0.25rem 0;">✓ Muni accessible (N-Judah)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Contact CTA -->
+        <div class="contact-section" id="contact">
+            <h2 style="font-family: 'Cinzel', serif; font-size: 2rem; margin-bottom: 1rem;">Ready to Shoot?</h2>
+            <p style="opacity: 0.9; margin-bottom: 2rem;">Book online, call us, or stop by. We're here to help you hit the target.</p>
+            
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📱</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 0.25rem;">Book Online</div>
+                    <a href="#book">Instant Booking</a>
+                </div>
+                
+                <div class="contact-item">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📞</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 0.25rem;">Call Us</div>
+                    <a href="tel:4157512776">(415) 751-2776</a>
+                </div>
+                
+                <div class="contact-item">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">💬</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 0.25rem;">Text Us</div>
+                    <a href="sms:4157512776">(415) 751-2776</a>
+                </div>
+                
+                <div class="contact-item">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📍</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 0.25rem;">Visit</div>
+                    <a href="https://maps.google.com/?q=3795+Balboa+Street+San+Francisco" target="_blank">Get Directions</a>
+                </div>
+            </div>
+        </div>
+        
+        <footer style="text-align: center; padding: 3rem 0; color: var(--text-light); font-size: 0.9rem;">
+            <p>© 2026 San Francisco Archery Shop. Serving the Bay Area since the 1980s.</p>
+            <p style="margin-top: 0.5rem;">3795 Balboa Street, San Francisco, CA 94121</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Calendar Logic
+        let currentDate = new Date();
+        let selectedDate = new Date();
+        let currentMonth = currentDate.getMonth();
+        let currentYear = currentDate.getFullYear();
+        
+        const monthNames = ["January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"];
+        
+        // Sample availability data (in real app, this comes from backend)
+        const availability = {
+            "2026-03-16": ["2:00 PM", "3:30 PM", "5:00 PM"],
+            "2026-03-17": ["12:00 PM", "2:00 PM", "4:00 PM", "6:00 PM"],
+            "2026-03-18": ["1:00 PM", "3:00 PM", "5:00 PM"],
+            "2026-03-19": ["12:00 PM", "2:00 PM", "4:00 PM"],
+            "2026-03-20": ["10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM"],
+            "2026-03-21": ["10:00 AM", "11:30 AM", "1:00 PM", "2:30 PM", "4:00 PM"],
+            "2026-03-22": ["10:00 AM", "12:00 PM", "2:00 PM"],
+        };
+        
+        function generateCalendar() {
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            
+            document.getElementById('current-month').textContent = 
+                monthNames[currentMonth] + ' ' + currentYear;
+            
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+            
+            // Day headers
+            const dayHeaders = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+            dayHeaders.forEach(day => {
+                const div = document.createElement('div');
+                div.className = 'calendar-day-header';
+                div.textContent = day;
+                grid.appendChild(div);
+            });
+            
+            // Empty cells
+            for (let i = 0; i < firstDay; i++) {
+                const div = document.createElement('div');
+                grid.appendChild(div);
+            }
+            
+            // Days
+            const today = new Date();
+            for (let day = 1; day <= daysInMonth; day++) {
+                const div = document.createElement('div');
+                div.className = 'calendar-day';
+                div.textContent = day;
+                
+                const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const dateObj = new Date(currentYear, currentMonth, day);
+                
+                // Disable past dates
+                if (dateObj < new Date(today.setHours(0,0,0,0))) {
+                    div.classList.add('disabled');
+                } else {
+                    div.onclick = () => selectDate(day);
+                    
+                    // Check if has availability
+                    if (availability[dateStr] && availability[dateStr].length > 0) {
+                        div.classList.add('has-slots');
+                    }
+                    
+                    // Check if selected
+                    if (selectedDate.getDate() === day && 
+                        selectedDate.getMonth() === currentMonth && 
+                        selectedDate.getFullYear() === currentYear) {
+                        div.classList.add('selected');
+                    }
+                }
+                
+                grid.appendChild(div);
+            }
+        }
+        
+        function selectDate(day) {
+            selectedDate = new Date(currentYear, currentMonth, day);
+            generateCalendar();
+            updateTimeSlots();
+            
+            const dateStr = selectedDate.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            document.getElementById('selected-date').textContent = dateStr;
+        }
+        
+        function changeMonth(delta) {
+            currentMonth += delta;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            } else if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            generateCalendar();
+        }
+        
+        function updateTimeSlots() {
+            const container = document.getElementById('slots-container');
+            container.innerHTML = '';
+            
+            const dateStr = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
+            const slots = availability[dateStr] || ["12:00 PM", "2:00 PM", "4:00 PM", "6:00 PM"];
+            
+            slots.forEach((time, index) => {
+                const div = document.createElement('div');
+                div.className = 'time-slot';
+                div.innerHTML = `
+                    <div>${time}</div>
+                    <div class="slot-availability">${index % 3 === 0 ? '2 spots left' : 'Available'}</div>
+                `;
+                div.onclick = () => {
+                    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                    div.classList.add('selected');
+                };
+                container.appendChild(div);
+            });
+            
+            // Add some "booked" slots for realism
+            if (slots.length > 2) {
+                const bookedDiv = document.createElement('div');
+                bookedDiv.className = 'time-slot booked';
+                bookedDiv.textContent = '3:00 PM';
+                container.appendChild(bookedDiv);
+            }
+        }
+        
+        function switchTab(tabName) {
+            // Update buttons
+            document.querySelectorAll('.booking-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update panels
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.getElementById(tabName).classList.add('active');
+        }
+        
+        function submitBooking(e) {
+            e.preventDefault();
+            
+            // Show success message
+            document.getElementById('lesson-success').classList.add('show');
+            
+            // Scroll to top of form
+            document.getElementById('lesson-success').scrollIntoView({ behavior: 'smooth' });
+            
+            // Reset form after delay
+            setTimeout(() => {
+                e.target.reset();
+                document.getElementById('lesson-success').classList.remove('show');
+            }, 5000);
+        }
+        
+        function selectService(type) {
+            switchTab('lessons');
+            // In real app, this would pre-fill the form
+            alert(`${type.charAt(0).toUpperCase() + type.slice(1)} package selected! Please fill out your details to complete the booking.`);
+        }
+        
+        // Initialize
+        generateCalendar();
+        updateTimeSlots();
+        
+        // Auto-update "Next Available" time
+        setInterval(() => {
+            const now = new Date();
+            const hour = now.getHours();
+            let nextSlot = "Tomorrow 12:00 PM";
+            
+            if (hour < 12) nextSlot = "Today 12:00 PM";
+            else if (hour < 14) nextSlot = "Today 2:00 PM";
+            else if (hour < 16) nextSlot = "Today 4:00 PM";
+            else if (hour < 18) nextSlot = "Today 6:00 PM";
+            
+            // Update the status bar (in a real app)
+        }, 60000);
+    </script>
+</body>
+</html>
